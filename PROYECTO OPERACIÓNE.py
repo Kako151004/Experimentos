@@ -77,6 +77,6 @@ if operación_base == "Filtración":
         st.sidebar.error(f"Error procedando datos: {e}")
     Historialfiltracion = st.session_state.HistorialFiltración
     if len(Historialfiltracion) > 0:
-      st.subheadr(f"Resumen de corridas registradas ({len(Historialfiltración)} en total)")
+      st.subheader(f"Resumen de corridas registradas ({len(Historialfiltración)} en total)")
       
       

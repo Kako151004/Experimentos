@@ -30,7 +30,7 @@ if operación_base == "Filtración":
     input_tiempo = st.sidebar.text_area("Tiempos (s) (separados por espacios)","0 30 60 90 120 150")
     input_peso = st.sidebar.text_area("Peso (kg) (separados por espacios)", "0 0.1 0.25 0.4 0.6 0.85")
     area = st.sidebar.number_input("Área de filtración ($m^2$)", value = 0.050000, format = "%.6f", step=0.01)
-    densidad = st.sidebar.number_input("densidad ($kg/m^3$)", value = 1,format = "%.3f", step = 0.1)
+    densidad = st.sidebar.number_input("densidad ($kg/m^3$)", value = 1,format = "%.3f")
     viscosidad = st.sidebar.number_input("Viscosidad del fluido (Pa*s)" , value = 0.001000, format = "%.6f", step =0.0001)
     masa_seca = st.sidebar.number_input("Masa de filtrado seco (g)", value=50.00, format="%.4f")
     masa_humeda = st.sidebar.number_input("Masa de filtrado humado (g)", value =65.00, format="%.4f")

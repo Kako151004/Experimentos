@@ -22,3 +22,6 @@ operación_base = st.sidebar.selectbox("Selecciona la operación", st.session_st
 if operación_base == "Filtración":
   st.sidebar.markdown("---")
   Filtracion_base = st.sidebar.selectbox("Selecciona tipo de filtración", st.session_state.TipodeFiltración)
+  if Filtracion_base == "Presión Constante":
+    st.sidebar.header("Ingreso de datos")
+    presion_psi = st.sidebar.number_input("Presión de operación", value = 15.0, format = "%.2f")

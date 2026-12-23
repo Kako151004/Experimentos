@@ -70,8 +70,13 @@ if operación_base == "Filtración":
           st.session_state.HistorialFiltración.append({"Tiempo": tiempo, "Volumen": volumen, "Presión" : np.full_like(tiempo,presion_psi),"PresiónA": pa,
                                                        "VA":va,"TAV":tav,"Pendiente":m, "Intercepto": b, "R": R, "Ajuste": tava_ajuste, "Alpha": alpha, "RM":rm,
                                                        "Concentración": concentracion, "CaudalExperimental": caudal_experimental, "Flux": flux, "Productividad":productividad, "RelaciondeMasas":relacion_masas})
-          st.sidebar.success(f"corrida a {presion_psi} psi guardad")
+          st.sidebar.success(f"Corrida a {presion_psi} psi guardado")
         else:
           st.sidebar.warning("ingresa al menos dos puntos")
       except Exception as e:
         st.sidebar.error(f"Error procedando datos: {e}")
+    Historialfiltracion = st.session_state.HistorialFiltración
+    if len(Historialfiltracion) > 0:
+      st.subheadr(f"Resumen de corridas registradas ({len(Historialfiltración)} en total)")
+      
+      

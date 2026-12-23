@@ -69,7 +69,7 @@ if operación_base == "Filtración":
           relacion_masas = masa_humeda/ masa_seca
           st.session_state.HistorialFiltración.append({"Tiempo": tiempo, "Volumen": volumen, "Presión" : np.full_like(tiempo,presion_psi),"PresiónA": pa,
                                                        "VA":va,"TAV":tav,"Pendiente":m, "Intercepto": b, "R": R, "Ajuste": tava_ajuste, "Alpha": alpha, "RM":rm,
-                                                       "Concentración", concentracion, "CaudalExperimental": caudal_experimental, "Flux": flux, "Productividad":productividad, "RelaciondeMasas":relacion_masas})
+                                                       "Concentración": concentracion, "CaudalExperimental": caudal_experimental, "Flux": flux, "Productividad":productividad, "RelaciondeMasas":relacion_masas})
           st.sidebar.succes(f"corrida a {presion_psi} psi guardad")
         else:
           st.sidebar.warning("ingresa al menos dos puntos")

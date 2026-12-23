@@ -121,5 +121,5 @@ if operación_base == "Filtración":
       for item in Historialfiltracion:
         resumen_data.append({"Presión (psi)":item["Presión"][0],"Concentración ($kg/m^3$)": f"{item['Concentración']:.2f}",
                              "Pendiente":f"{item['Pendiente']:.2f}", "Intercepto" : f"{item['Intercepto']:.2f}", "R2": f"{item['R']:.4f}",
-                             "Alpha (m/kg)": f"{item['Alpha']:.4f}", "rm (m^-1)": f"{item['RM']:.4f}",})
+                             "Alpha (m/kg)": f"{item['Alpha']:.4e}", "rm (m^-1)": f"{item['RM']:.4e}",})
       st.dataframe(resumen_data, use_container_width = True)

@@ -61,7 +61,7 @@ if operación_base == "Filtración":
           pa = presion_psi*6895
           alpha = (2*m*pa)/(concentracion * viscosidad)
           rm = (b*pa)/ viscosidad
-          var_vol = volemen[-1]-volumen[0]
+          var_vol = volumen[-1]-volumen[0]
           var_tiempo = tiempo[-1]-tiempo[0]
           caudal_experimental = (var_vol/var_tiempo if var_tiempo > 0 else 0)
           flux = caudal_experimental/area

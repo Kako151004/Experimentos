@@ -73,6 +73,5 @@ if operación_base == "Filtración":
         st.sidebar.succes(f"corrida a {presion_psi} psi guardad")
       else:
         st.sidebar.warning("ingresa al menos dos puntos")
-except Exception as e:
-st.sidebar.error(f"Error procedando datos: {e}")
-        
+    except Exception as e:
+      st.sidebar.error(f"Error procedando datos: {e}")

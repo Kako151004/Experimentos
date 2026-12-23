@@ -13,6 +13,12 @@ st.write("Hola este proyecto es para los laboratorios de operaciones unitarias, 
 #Historiales
 if "ListadeOperaciones" not in st.session_state:
   st.session_state.ListadeOperaciones = ["Filtración","Extracción","Separación por membranas", "Liofilización", "Evaporación"]
+if "TipodeFiltración" not in st.session_state:
+  st.session_state.TipodeFiltración = ["Presión Constante" , "Velocidad Constante"]
+
 #Barra lateral
 st.sidebar.header("Tipo de operación")
 operación_base = st.sidebar.selectbox("Selecciona la operación", st.session_state.ListadeOperaciones)
+if operación_base == "Filtración":
+  st.sidebar.markdown("---")
+  Filtracion_base = st.sidebar.selectbox("Selecciona tipo de filtración", st.session_state.TipodeFiltración)

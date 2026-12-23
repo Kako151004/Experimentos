@@ -44,34 +44,34 @@ if operación_base == "Filtración":
       try:
         tiempo = np.array([float(x) for x in input_tiempo.split()])
         peso = np.array([float (x) for x in input_tiempo.split()])
-      if len(tiempo) != len(peso):
-        st.error("La cantidad de valores de tiempo y peso deben ser los mismos")
-      elif len(tiempo) > 1:
-        volumen = peso/densidad
-        volumen_final = volumen[-1]
-        masa_seca_kg = masa_seca/1000
-        concentración = masa_seca_kg/volumen_final
-        va = volumen/area
-        tav = (tiempo*area)/ volumen
-        m, b = np.polyfit(va,tav,1)
-        tava_ajuste = m*va+b
-        regresion = linregress(va,tav)
-        r = regresion.rvalue
-        R = r**2
-        pa = presion_psi*6895
-        alpha = (2*m*pa)/(concentracion * viscosidad)
-        rm = (b*pa)/ viscosidad
-        var_vol = volemen[-1]-volumen[0]
-        var_tiempo = tiempo[-1]-tiempo[0]
-        caudal_experimental = (var_vol/var_tiempo if var_tiempo > 0 else 0)
-        flux = caudal_experimental/area
-        productividad = volumen[-1]/(area*tiempo[-1])
-        relacion_masas = masa_humeda/ masa_seca
-        st.session_state.HistorialFiltración.append({"Tiempo": tiempo, "Volumen": volumen, "Presión" : np.full_like(tiempo,presion_psi),"PresiónA": pa,
-                                                     "VA":va,"TAV":tav,"Pendiente":m, "Intercepto": b, "R": R, "Ajuste": tava_ajuste, "Alpha": alpha, "RM":rm,
-                                                     "Concentración", concentracion, "CaudalExperimental": caudal_experimental, "Flux": flux, "Productividad":productividad, "RelaciondeMasas":relacion_masas})
-        st.sidebar.succes(f"corrida a {presion_psi} psi guardad")
-      else:
-        st.sidebar.warning("ingresa al menos dos puntos")
-    except Exception as e:
-      st.sidebar.error(f"Error procedando datos: {e}")
+        if len(tiempo) != len(peso):
+          st.error("La cantidad de valores de tiempo y peso deben ser los mismos")
+        elif len(tiempo) > 1:
+          volumen = peso/densidad
+          volumen_final = volumen[-1]
+          masa_seca_kg = masa_seca/1000
+          concentración = masa_seca_kg/volumen_final
+          va = volumen/area
+          tav = (tiempo*area)/ volumen
+          m, b = np.polyfit(va,tav,1)
+          tava_ajuste = m*va+b
+          regresion = linregress(va,tav)
+          r = regresion.rvalue
+          R = r**2
+          pa = presion_psi*6895
+          alpha = (2*m*pa)/(concentracion * viscosidad)
+          rm = (b*pa)/ viscosidad
+          var_vol = volemen[-1]-volumen[0]
+          var_tiempo = tiempo[-1]-tiempo[0]
+          caudal_experimental = (var_vol/var_tiempo if var_tiempo > 0 else 0)
+          flux = caudal_experimental/area
+          productividad = volumen[-1]/(area*tiempo[-1])
+          relacion_masas = masa_humeda/ masa_seca
+          st.session_state.HistorialFiltración.append({"Tiempo": tiempo, "Volumen": volumen, "Presión" : np.full_like(tiempo,presion_psi),"PresiónA": pa,
+                                                       "VA":va,"TAV":tav,"Pendiente":m, "Intercepto": b, "R": R, "Ajuste": tava_ajuste, "Alpha": alpha, "RM":rm,
+                                                       "Concentración", concentracion, "CaudalExperimental": caudal_experimental, "Flux": flux, "Productividad":productividad, "RelaciondeMasas":relacion_masas})
+          st.sidebar.succes(f"corrida a {presion_psi} psi guardad")
+        else:
+          st.sidebar.warning("ingresa al menos dos puntos")
+      except Exception as e:
+        st.sidebar.error(f"Error procedando datos: {e}")

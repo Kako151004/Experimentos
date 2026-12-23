@@ -43,7 +43,7 @@ if operación_base == "Filtración":
     if guardar_corrida:
       try:
         tiempo = np.array([float(x) for x in input_tiempo.split()])
-        peso = np.array([float (x) for x in input_tiempo.split()])
+        peso = np.array([float (x) for x in input_peso.split()])
         if len(tiempo) != len(peso):
           st.error("La cantidad de valores de tiempo y peso deben ser los mismos")
         elif len(tiempo) > 1:

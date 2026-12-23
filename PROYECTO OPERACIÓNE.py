@@ -78,5 +78,9 @@ if operación_base == "Filtración":
     Historialfiltracion = st.session_state.HistorialFiltración
     if len(Historialfiltracion) > 0:
       st.subheader(f"Resumen de corridas registradas ({len(Historialfiltracion)} en total)")
-      
-      
+      resumen_data=[]
+      for item in Historial1:
+        resumen_data.append({"Presión (psi)":item["Presión"][0],"Concentración ($kg/m^3$)": f"{item['Concentración']:.2f}",
+                             "Pendiente":f"{item['Pendiente']:.2f}", "Intercepto" : f"{item['Intercepto']:.2f}", "R2": f"{item['R']:.4f}",
+                             "Alpha (m/kg)": f"{item['Alpha']:.4f}", "rm (m^-1)": f"{item['RM']:.4f}",})
+        st.dataframe(resumen_data, use_cantainer_width = True)

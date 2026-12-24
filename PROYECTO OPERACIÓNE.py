@@ -135,17 +135,31 @@ if operación_base == "Filtración":
               ax2.legend()
               st.pyplot(fig2)
       with tab2:
-          fig3, ax3 = plt.subplots(figsize=(8,5))
+          fig3, ax3 = plt.subplots(figsize=(8, 5))
           for item in Historialfiltracion:
               vp = item["Presión"][0]
-              ax3.plot(item["VA"], item["TAV"], marker="o", label=f"Exp {vp} psi")
-              ax3.plot(item["VA"], item["Ajuste"], linestyle="--", label=f"ajuste {vp}")
+              va = np.asarray(item["VA"], dtype=float)
+              tav = np.asarray(item["TAV"], dtype=float)
+              ajuste = np.asarray(item["Ajuste"], dtype=float)
+          
+              # Grafica solo puntos finitos para evitar huecos o errores con nan/inf
+              mask_exp = np.isfinite(va) & np.isfinite(tav)
+              ax3.plot(va[mask_exp], tav[mask_exp], marker="o", label=f"Exp {vp} psi")
+          
+              # Alinea la longitud del ajuste si se calculó sobre un subconjunto
+              if len(ajuste) == len(va):
+                  va_fit = va
+              else:
+                  va_fit = va[mask_exp][-len(ajuste):]
+              ax3.plot(va_fit, ajuste, linestyle="--", label=f"Ajuste {vp} psi")
+          
           ax3.set_title("V/A vs (t*A)/V")
           ax3.set_xlabel("V/A (m)")
-          ax3.set_ylabel("t*a/v (s/m)")
+          ax3.set_ylabel("t*A/V (s/m)")
           ax3.legend()
-          ax3.grind(True)
+          ax3.grid(True)
           st.pyplot(fig3)
+          plt.close(fig3)
       with tab3:
           col_c1, col_c2 = st.columns(2)
           with col_c1:

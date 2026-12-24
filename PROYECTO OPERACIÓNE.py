@@ -133,7 +133,7 @@ if operación_base == "Filtración":
               ax2.set_xlabel("Tiempo (s)")
               ax2.set_ylabel("Volumen ($m^3$)")
               ax2.legend()
-              st.pyploy(fig2)
+              st.pyplot(fig2)
       with tab2:
           fig3, ax3 = plt.subplots(figsize=(8,5))
           for item in Historialfiltracion:

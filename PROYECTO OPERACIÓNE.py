@@ -191,7 +191,7 @@ if operación_base == "Filtración":
               ax5.grid(True)
               st.pyplot(fig5)
       with tab4:
-          p1 =[item["PresionA"] for item in Historialfiltracion]
+          p1 =[item["PresiónA"] for item in Historialfiltracion]
           a1 =[item["Alpha"] for item in Historialfiltracion]
           fig6, ax6 = plt.subplots(figsize=(8,5))
           ax6.plot(p1, a1, marker="o", color="purple", linewidth=2)
@@ -203,7 +203,7 @@ if operación_base == "Filtración":
       with tab5:
           if len(Historialfiltracion) >= 2:
               alpha_arr=np.array([item["Alpha"] for item in Historialfiltracion])
-              presion_arr = np.array([item["PresionA"] for item in Historialfiltracion])
+              presion_arr = np.array([item["PresiónA"] for item in Historialfiltracion])
               l_alpha = np.log(alpha_arr)
               l_presion = np.log(presion_arr)
               s,intercepto_alpha= np.polyfit(l_presion,l_alpha,1)

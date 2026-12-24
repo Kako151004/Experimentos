@@ -191,15 +191,28 @@ if operación_base == "Filtración":
               ax5.grid(True)
               st.pyplot(fig5)
       with tab4:
-          p1 =[item["PresiónA"] for item in Historialfiltracion]
-          a1 =[item["Alpha"] for item in Historialfiltracion]
-          fig6, ax6 = plt.subplots(figsize=(8,5))
-          ax6.plot(p1, a1, marker="o", color="purple", linewidth=2)
-          ax6.set_title("Resistencia Específica de la Torta ($\alpha$) vs presión")
-          ax6.set_xlabel("Presión (Pa)")
-          ax6.set_ylabel("alpha (m/kg)")
-          ax6.grid(True)
-          st.pyplot(fig6)
+         if len(Historialfiltracion) > 0:
+          p1 = np.array([item["PresiónA"] for item in Historialfiltracion], dtype=float)
+          a1 = np.array([item["Alpha"] for item in Historialfiltracion], dtype=float)
+      
+          mask = np.isfinite(p1) & np.isfinite(a1)
+          p1, a1 = p1[mask], a1[mask]
+      
+          if len(p1) == 0:
+              st.warning("No hay valores finitos de Presión y Alpha para graficar.")
+          else:
+              orden = np.argsort(p1)
+              p1, a1 = p1[orden], a1[orden]
+      
+              fig6, ax6 = plt.subplots(figsize=(8, 5))
+              ax6.plot(p1, a1, marker="o", color="purple", linewidth=2)
+              ax6.set_title(r"Resistencia específica de la torta ($\alpha$) vs presión")
+              ax6.set_xlabel("Presión (Pa)")
+              ax6.set_ylabel(r"$\alpha$ (m/kg)")
+              ax6.grid(True)
+      
+              st.pyplot(fig6)
+              plt.close(fig6)
       with tab5:
           if len(Historialfiltracion) >= 2:
               alpha_arr=np.array([item["Alpha"] for item in Historialfiltracion])

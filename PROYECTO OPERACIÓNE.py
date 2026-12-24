@@ -228,7 +228,7 @@ if operación_base == "Filtración":
               ax7.set_title("ln(alpha) vs ln(Presión)")
               ax7.set_xlabel("ln(Presión [Pa])")
               ax7.set_ylabel("ln(alpha)")
-              ax7.legen()
+              ax7.legend()
               ax7.grid(True)
               st.pyplot(fig7)
           else:

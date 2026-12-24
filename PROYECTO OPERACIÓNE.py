@@ -168,7 +168,7 @@ if operación_base == "Filtración":
                   v,t,p =item["Volumen"], item["Tiempo"], item["Presión"][0]
                   vi, ti = np.diff(v), np.diff(t)
                   caudal_int=vi/ti
-                  t_medio = (t[1:]+t[1:-1])/2
+                  t_medio = (t[1:]+t[:-1])/2
                   ax4.plot(t_medio, caudal_int, marker="o",label=f"{p} psi")
               ax4.set_title("Caudal vs tiempo medio")
               ax4.set_xlabel("Tiempo medio (s)")

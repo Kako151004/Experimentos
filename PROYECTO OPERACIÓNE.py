@@ -93,23 +93,12 @@ if operación_base == "Filtración":
               relacion_masas = masa_humeda / masa_seca
 
               st.session_state.HistorialFiltración.append({
-                  "Tiempo": tiempo,
-                  "Volumen": volumen,
-                  "Presión": np.full_like(tiempo, presion_psi),
-                  "PresiónA": pa,
-                  "VA": va,
-                  "TAV": tav,
-                  "Pendiente": m,
-                  "Intercepto": b,
-                  "R": R,
-                  "Ajuste": tava_ajuste,
-                  "Alpha": alpha,
-                  "RM": rm,
-                  "Concentración": concentracion,
-                  "CaudalExperimental": caudal_experimental,
-                  "Flux": flux,
-                  "Productividad": productividad,
-                  "RelaciondeMasas": relacion_masas,
+                  "Tiempo": tiempo,"Volumen": volumen,"Presión": np.full_like(tiempo, presion_psi),
+                  "PresiónA": pa,"VA": va,
+                  "TAV": tav,"Pendiente": m,"Intercepto": b,"R": R,"Ajuste": tava_ajuste,
+                  "Alpha": alpha,"RM": rm,"Concentración": concentracion,
+                  "CaudalExperimental": caudal_experimental,"Flux": flux,
+                  "Productividad": productividad,"RelaciondeMasas": relacion_masas,
               })
               st.sidebar.success(f"Corrida a {presion_psi} psi guardada.")
       except Exception as e:
@@ -123,3 +112,99 @@ if operación_base == "Filtración":
                              "Pendiente":f"{item['Pendiente']:.2f}", "Intercepto" : f"{item['Intercepto']:.2f}", "R2": f"{item['R']:.4f}",
                              "Alpha (m/kg)": f"{item['Alpha']:.4e}", "rm (m^-1)": f"{item['RM']:.4e}",})
       st.dataframe(resumen_data, use_container_width = True)
+      tab1, tab2, tab3, tab4, tab5 = st.tabs(["Curvas Básicas","V/A vs Ta/V","Caudales y Flujos", "Alpha vs presión", "Compresibilidad"])
+    with tab1:
+        col_g1, col_g2 = st.columns(2)
+        with col_g1:
+            fig, ax = plt.subplots(figsize = (6,4))
+            for item in Historialfiltracion:
+                ax.plot(item["Tiempo"], item["Presión"], marker="o", label=f"{item["Presión"][0]} psi")
+            ax.set_title("Tiempo vs Presión")
+            ax.set_xlabel("Tiempo (s)")
+            ax.set_ylabel("Presión (psi)")
+            ax.legend()
+            ax.grid(True)
+            st.pyplot(fig)
+        with col_g2:
+            fig2, ax2 = plt.subplots(figsize=(6,4))
+            for item in Historialfiltracion:
+                ax2.plot(item["Tiempo"],item["Volumen"], marker ="o", label=f"{item['Presión'][0]} psi")
+            ax2.set_title("Tiempo vs Volume")
+            ax2.set_xlabel("Tiempo (s)")
+            ax2.set_ylabel("Volumen ($m^3$)")
+            ax2.legend()
+            st.pyploy(fig2)
+    with tab2:
+        fig3, ax3 = plt.subplots(figsize=(8,5))
+        for item in Historialfiltracion:
+            vp = item["Presión"][0]
+            ax3.plot(item["VA"], item["TAV"], marker="o", label=f"Exp {vp} psi")
+            ax3.plot(item["VA"], item["Ajuste"], linestyle="--", label=f"ajuste {vp}")
+        ax3.set_title("V/A vs (t*A)/V")
+        ax3.set_xlabel("V/A (m)")
+        ax3.set_ylabel("t*a/v (s/m)")
+        ax3.legend()
+        ax3.grind(True)
+        st.pyplot(fig3)
+    with tab3:
+        col_c1, col_c2 = st.columns(2)
+        with col_c1:
+            fig4, ax4 = plt.subplots(figsize=(6,4))
+            for item in Historialfiltracion:
+                v,t,p =item["Volumen"], item["Tiempo"], item["Presión"][0]
+                vi, ti = np.diff(v), np.diff(t)
+                caudal_int=vi/ti
+                t_medio = (t[1:]+t[1:-1])/2
+                ax4.plot(t_medio, caudal_int, marker="o",label=f"{p} psi")
+            ax4.set_title("Caudal vs tiempo medio")
+            ax4.set_xlabel("Tiempo medio (s)")
+            ax4.set_ylabel("Caudal ($m^3/s$)")
+            ax4.legend()
+            ax4.grid(True)
+            st.pyplot(fig4)
+        with col_c2:
+            fig5, ax5 = plt.subplots(figsize=(6,4))
+            for item in Historialfiltracion:
+                v,t,p = item["Volumen"], item["Tiempo"], item["Presión"][0]
+                vi,ti = np.diff(v), np.diff(t)
+                caudal_int=vi/ti
+                v_int = v[1:]
+                ax5.plot(v_int, caudal_int, marker="o", label=f"{p} psi")
+            ax5.set_title("Caudal vs Volumen acumulado")
+            ax5.set_xlabel("Volumen acumulado ($m^3$)")
+            ax5.set_ylabel("Caudal ($m^3/s$)")
+            ax5.legend()
+            ax5.grid(True)
+            st.pyplot(fig5)
+    with tab4:
+        p1 =[item["PresionA"] for item in Historialfiltracion]
+        a1 =[item["Alpha"] for item in Historialfiltracion]
+        fig6, ax6 = plt.subplots(figsize=(8,5))
+        ax6.plot(p1, a1, marker="o", color="purple", linewidth=2)
+        ax6.set_title("Resistencia Específica de la Torta ($\alpha$) vs presión")
+        ax6.set_xlabel("Presión (Pa)")
+        ax6.set_ylabel("$\alpha$ (m/kg)")
+        ax6.grid(True)
+        st.pyplot(fig6)
+    with tab5:
+        if len(Historialfiltracion) >= 2:
+            alpha_arr=np.array([item["Alpha"] for item in Historialfiltracion])
+            presion_arr = np.array([item["PresionA"] for item in Historialfiltracion])
+            l_alpha = np.log(alpha_arr)
+            l_presion = np.log(presion_arr)
+            s,intercepto_alpha= np.polyfit(l_presion,l_alpha,1)
+            alpha_arreglo = s*l_presion+intercepto_alpha
+            st.success(f"Coeficiente de compresibilidad ($s$): **{s:.4f}**")
+            fig7, ax7 = plt.subplots(figsize=(8,5))
+            ax7.plot(l_presion,alpha_arreglo,"r--",label=f"Ajuste lineal (s = {s:.2f})")
+            ax7.plot(l_presion,l_alpha, "bo", label="Datos experimentales (ln)")
+            ax7.set_title("ln($\\alpha$) vs ln(Presión)")
+            ax7.set_xlabel("ln(Presión [Pa])")
+            ax7.set_ylabel("ln($\alpha$)")
+            ax7.legen()
+            ax7.grid(True)
+            st.pyplot(fig7)
+        else:
+            st.info("Registra al menos 2 corridas")
+    else:
+        st.info("Ingresa los datos en la barra lateral y haz clic en guardar corrida")

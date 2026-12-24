@@ -221,7 +221,7 @@ if operacion_base == "Filtración":
                     plt.close(fig2)
 
             with tab2:
-                fig3, ax3 = plt.subplots(figsize=(8, 5))
+                fig3, ax3 = plt.subplots(figsize=(6, 4))
                 for item in historial_filtracion:
                     vp = item["Presión"][0]
                     va = np.asarray(item["VA"], dtype=float)
@@ -291,7 +291,7 @@ if operacion_base == "Filtración":
                     orden = np.argsort(p1)
                     p1, a1 = p1[orden], a1[orden]
 
-                    fig6, ax6 = plt.subplots(figsize=(8, 5))
+                    fig6, ax6 = plt.subplots(figsize=(6, 4))
                     ax6.plot(p1, a1, marker="o", color="purple", linewidth=2)
                     ax6.set_title(r"Resistencia específica de la torta ($\alpha$) vs presión")
                     ax6.set_xlabel("Presión (Pa)")

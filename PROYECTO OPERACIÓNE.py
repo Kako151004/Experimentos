@@ -28,7 +28,7 @@ if operación_base == "Filtración":
     st.sidebar.header("Ingreso de datos")
     presion_psi = st.sidebar.number_input("Presión de operación (psi)", value = 15.0, format = "%.2f")
     input_tiempo = st.sidebar.text_area("Tiempos (s) (separados por espacios)","0 30 60 90 120 150")
-    input_peso = st.sidebar.text_area("Peso (kg) (separados por espacios)", "0 0.1 0.25 0.4 0.6 0.85")
+    input_peso = st.sidebar.text_area("Peso (kg) (separados por espacios)", "0 0.30 0.50 0.65 0.77 0.87")
     area = st.sidebar.number_input("Área de filtración ($m^2$)", value = 0.050000, format = "%.6f", step=0.01)
     densidad = st.sidebar.number_input("densidad ($kg/m^3$)", value = 1000.000, format="%.2f")
     viscosidad = st.sidebar.number_input("Viscosidad del fluido (Pa*s)" , value = 0.001000, format = "%.6f", step =0.0001)

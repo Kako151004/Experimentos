@@ -206,5 +206,5 @@ if operación_base == "Filtración":
             st.pyplot(fig7)
         else:
             st.info("Registra al menos 2 corridas")
-    else:
-        st.info("Ingresa los datos en la barra lateral y haz clic en guardar corrida")
+  else:
+      st.info("Ingresa los datos en la barra lateral y haz clic en guardar corrida")
